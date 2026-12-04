@@ -1,0 +1,24 @@
+# Terraform: local cache and state (the state holds secrets in clear)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+
+# Private keys and credentials, in case one is copied here by mistake
+*.pem
+*.key
+.env
+*.env
+kubeconfig*
+
+# Ansible
+.ansible/
+*.retry
+
+# Editor and OS
+.vscode/
+.DS_Store
