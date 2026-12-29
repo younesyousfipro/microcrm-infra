@@ -60,7 +60,7 @@ resource "azurerm_subnet_network_security_group_association" "pe" {
 locals {
   # VNets of the platform that need to reach the MicroCRM key vault
   peered_vnets = {
-    cicd    = "orion-np-cicd-rg"    # runner: writes the TLS certificate
+    cicd    = "orion-np-cicd-rg"    # runner: the MicroCRM team goes through it to import the TLS certificate
     ingress = "orion-np-ingress-rg" # gateway: reads the TLS certificate
   }
 }
