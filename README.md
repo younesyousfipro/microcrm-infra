@@ -30,9 +30,11 @@ gateway (orion-np-ingress-vnet) ◄─ peering ─►    └─ microcrm-np-pe-s
 
 | Qui | Chemin | Droit |
 |---|---|---|
-| la gateway | son subnet, en HTTPS | lire (*Key Vault Secrets User*) |
+| la gateway | son subnet et l'exception « services de confiance de Microsoft » du coffre | lire (*Key Vault Secrets User*) |
 | l'équipe MicroCRM (`microcrm-np-devops-grp`) | le runner, par un tunnel SSH | importer le certificat (*Key Vault Certificates Officer*) |
 | le pipeline de ce dépôt | — | aucun sur le contenu : il crée le coffre, il ne le lit pas |
+
+**Le certificat se renouvelle à la main, tous les 90 jours** : [procédure pas à pas](docs/certificat-https.md).
 
 Ce coffre est réservé au certificat : la gateway peut lire tout ce qu'il contient. Un autre besoin
 (une base de données, par exemple) aurait son propre coffre.
@@ -45,7 +47,7 @@ pipeline `microcrm-np-infra-id` et ses droits, le stockage du state, la zone DNS
 runner et de la gateway.
 
 Le coffre est construit par le module `key-vault` de `platform-infra`, appelé par un tag Git
-(`modules-v1.0.0`). Pour changer de version : modifier le tag dans `key-vault.tf`, puis merge request.
+(`modules-v1.1.0`). Pour changer de version : modifier le tag dans `key-vault.tf`, puis merge request.
 
 
 ## Pipeline
