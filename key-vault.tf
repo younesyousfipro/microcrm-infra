@@ -22,7 +22,7 @@ data "azurerm_private_dns_zone" "vaultcore" {
 # The vault and its private endpoint, built by the module of the platform team, which closes it
 # to the Internet. The tag keeps this version of the module until it is changed here.
 module "key_vault" {
-  source = "git::https://gitlab.com/younesyousfipro-group/orion/platform-infra.git//modules/key-vault?ref=modules-v1.0.0"
+  source = "git::https://gitlab.com/younesyousfipro-group/orion/platform-infra.git//modules/key-vault?ref=modules-v1.1.0"
 
   name_prefix         = "microcrm-np"
   name_suffix         = "7njx" # vault names must be unique in all of Azure
@@ -30,6 +30,11 @@ module "key_vault" {
   location            = data.azurerm_resource_group.microcrm.location
   subnet_id           = azurerm_subnet.pe.id
   private_dns_zone_id = data.azurerm_private_dns_zone.vaultcore.id
+
+  # Opens the firewall of the vault to the Azure services that Microsoft trusts, so that the
+  # gateway can come and read the certificate. The vault stays closed to the Internet.
+  # This only opens the way in: the right to read is given by gateway_reads_certificate, below.
+  allow_trusted_services = true
 }
 
 locals {
